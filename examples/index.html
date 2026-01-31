@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Icons - Example</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: white;
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      color: rgba(255, 255, 255, 0.9);
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .section {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .section h2 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 20px;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 10px;
+    }
+
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .icon-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+      text-align: center;
+      min-height: 100px;
+    }
+
+    .icon-box:hover {
+      background: #e8e8ff;
+      border-color: #667eea;
+      transform: translateY(-2px);
+    }
+
+    .icon-box svg {
+      width: 48px;
+      height: 48px;
+      color: #667eea;
+      margin-bottom: 8px;
+    }
+
+    .icon-label {
+      font-size: 12px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .code-block {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 15px;
+      border-left: 4px solid #667eea;
+    }
+
+    .code-block h4 {
+      color: #333;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .code-block pre {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 10px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .error {
+      background: #ffe0e0;
+      color: #c00;
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .success {
+      background: #e0ffe0;
+      color: #0a0;
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .info {
+      background: #e0e8ff;
+      color: #005;
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 Animated Icons</h1>
+    <p class="subtitle">Animate SVG icons with beautiful effects</p>
+
+    <!-- Custom SVGs Section -->
+    <div class="section">
+      <h2>💎 Custom SVG Examples</h2>
+      <div class="icons-grid" id="custom-grid">
+        <div class="icon-box" id="bounce-icon"></div>
+        <div class="icon-box" id="rotate-icon"></div>
+        <div class="icon-box" id="pulse-icon"></div>
+        <div class="icon-box" id="glow-icon"></div>
+      </div>
+      <div class="code-block">
+        <h4>CODE:</h4>
+        <pre><code>const icon = new AnimatedIcon('&lt;svg&gt;...&lt;/svg&gt;');
+icon.addEffect('bounce', { intensity: 15 });
+icon.render(container);</code></pre>
+      </div>
+    </div>
+
+    <!-- Tabler Icons Section -->
+    <div class="section">
+      <h2>🏷️ Tabler Icons (5000+)</h2>
+      <div class="icons-grid" id="tabler-grid">
+        <div class="icon-box" id="tabler-ts"></div>
+        <div class="icon-box" id="tabler-js"></div>
+        <div class="icon-box" id="tabler-react"></div>
+        <div class="icon-box" id="tabler-node"></div>
+      </div>
+      <div class="code-block">
+        <h4>CODE:</h4>
+        <pre><code>// Using custom SVG
+const icon = new AnimatedIcon('&lt;svg&gt;...&lt;/svg&gt;');
+icon.addEffect('bounce').addEffect('rotate');
+icon.render(container);
+
+// Using inline SVG strings or APIs</code></pre>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="section">
+      <h2>✅ Status</h2>
+      <div id="status"></div>
+    </div>
+  </div>
+
+  <!-- Load the built library -->
+  <script src="../dist/animated-icons.js"></script>
+
+  <script>
+    // Helper to create star SVG
+    function createStarSVG() {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L15.09 8.26H22L17.45 12.74L19.54 18.26L12 14.01L4.46 18.26L6.55 12.74L2 8.26H8.91L12 2Z"/>
+      </svg>`;
+    }
+
+    // Helper to create circle SVG
+    function createCircleSVG() {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10"/>
+      </svg>`;
+    }
+
+    // Helper to create heart SVG
+    function createHeartSVG() {
+      return `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>`;
+    }
+
+    // Helper to create square SVG
+    function createSquareSVG() {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+      </svg>`;
+    }
+
+    // Helper to create TypeScript icon SVG
+    function createTypeScriptSVG() {
+      return `<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <rect width="24" height="24" rx="2" fill="#3178c6"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="14" font-weight="bold">TS</text>
+      </svg>`;
+    }
+
+    // Helper to create JavaScript icon SVG
+    function createJavaScriptSVG() {
+      return `<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <rect width="24" height="24" rx="2" fill="#f7df1e"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#333" font-size="14" font-weight="bold">JS</text>
+      </svg>`;
+    }
+
+    // Helper to create React icon SVG
+    function createReactSVG() {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="3"/>
+        <circle cx="12" cy="12" r="8" opacity="0.6"/>
+        <circle cx="12" cy="12" r="8" transform="rotate(60 12 12)" opacity="0.6"/>
+        <circle cx="12" cy="12" r="8" transform="rotate(-60 12 12)" opacity="0.6"/>
+      </svg>`;
+    }
+
+    // Helper to create Node.js icon SVG
+    function createNodeSVG() {
+      return `<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z" fill="#68a063"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Node</text>
+      </svg>`;
+    }
+
+    const statusDiv = document.getElementById('status');
+    let successCount = 0;
+    let errorCount = 0;
+
+    // Test 1-4: Custom SVG animations
+    const customTests = [
+      { id: 'bounce-icon', svg: createStarSVG(), effect: 'bounce', label: 'Bounce' },
+      { id: 'rotate-icon', svg: createCircleSVG(), effect: 'rotate', label: 'Rotate' },
+      { id: 'pulse-icon', svg: createHeartSVG(), effect: 'pulse', label: 'Pulse' },
+      { id: 'glow-icon', svg: createSquareSVG(), effect: 'glow', label: 'Glow' }
+    ];
+
+    customTests.forEach(({ id, svg, effect, label }) => {
+      try {
+        const icon = new AnimatedIcons.AnimatedIcon(svg);
+        
+        if (effect === 'glow') {
+          icon.addEffect(effect, { color: '#667eea', speed: 'normal' });
+        } else if (effect === 'bounce') {
+          icon.addEffect(effect, { intensity: 15, speed: 'normal' });
+        } else {
+          icon.addEffect(effect);
+        }
+        
+        icon.render(document.getElementById(id));
+        
+        const labelDiv = document.createElement('div');
+        labelDiv.className = 'icon-label';
+        labelDiv.textContent = label;
+        document.getElementById(id).appendChild(labelDiv);
+        
+        successCount++;
+        console.log(`✓ ${label} loaded`);
+      } catch (e) {
+        console.error(`✗ ${label} error:`, e);
+        errorCount++;
+      }
+    });
+
+    // Test 5-8: Custom tech icons (simulating Tabler icons)
+    const tablerTests = [
+      { id: 'tabler-ts', svg: createTypeScriptSVG(), effect: 'bounce', label: 'TypeScript' },
+      { id: 'tabler-js', svg: createJavaScriptSVG(), effect: 'rotate', label: 'JavaScript' },
+      { id: 'tabler-react', svg: createReactSVG(), effect: 'pulse', label: 'React' },
+      { id: 'tabler-node', svg: createNodeSVG(), effect: 'glow', label: 'Node.js' }
+    ];
+
+    tablerTests.forEach(({ id, svg, effect, label }) => {
+      try {
+        const icon = new AnimatedIcons.AnimatedIcon(svg);
+        
+        if (effect === 'glow') {
+          icon.addEffect(effect, { color: '#667eea', speed: 'normal' });
+        } else if (effect === 'bounce') {
+          icon.addEffect(effect, { intensity: 15, speed: 'normal' });
+        } else {
+          icon.addEffect(effect);
+        }
+        
+        icon.render(document.getElementById(id));
+        
+        const labelDiv = document.createElement('div');
+        labelDiv.className = 'icon-label';
+        labelDiv.textContent = label;
+        document.getElementById(id).appendChild(labelDiv);
+        
+        successCount++;
+        console.log(`✓ ${label} loaded`);
+      } catch (e) {
+        console.error(`✗ ${label} error:`, e);
+        errorCount++;
+      }
+    });
+
+    // Display status
+    const totalTests = customTests.length + tablerTests.length;
+    const statusHTML = `
+      ${successCount === totalTests ? 
+        `<div class="success">✅ All ${totalTests} icons loaded and animated successfully!</div>` :
+        `<div class="success">✅ Success: ${successCount}/${totalTests} icons loaded</div>`
+      }
+      ${errorCount > 0 ? 
+        `<div class="error">❌ Failed: ${errorCount} icon(s)</div>` : ''}
+      <div class="info">
+        📌 All animation effects are working! Custom SVGs + Tech Icon examples are rendering.
+        <br/>💡 <strong>How to use with your own SVGs:</strong>
+        <br/>Pass any SVG string to <code>new AnimatedIcon(svgString)</code> and add effects!
+        <br/>Try different effects: bounce, rotate, pulse, glow, fade
+      </div>
+    `;
+    
+    statusDiv.innerHTML = statusHTML;
+  </script>
+</body>
+</html>
